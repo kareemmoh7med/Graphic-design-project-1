@@ -1,0 +1,65 @@
+/* تنسيق الصفحة */
+body {
+    margin: 0;
+    padding: 16px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    text-align: center;
+}
+
+h2 {
+    margin: 0 0 12px;
+}
+
+/* مساحة الرسم */
+canvas {
+    width: min(600px, 100%);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border: 2px solid #334155;
+    border-radius: 8px;
+    background: #0d1b4c;
+}
+
+/* منطقة الأزرار تحت الشاشة */
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 760px;
+    margin: 14px auto 0;
+}
+
+.group {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 8px 10px;
+}
+
+.group h3 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: #38bdf8;
+}
+
+button {
+    background: #38bdf8;
+    color: #04283a;
+    border: 0;
+    border-radius: 5px;
+    padding: 7px 12px;
+    margin: 2px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+}
+
+button:hover  { filter: brightness(1.1); }
+button:active { transform: translateY(1px); }
+
+button.walk  { background: #4ade80; }
+button.walk.on { background: #f87171; }
+button.reset { background: #facc15; }

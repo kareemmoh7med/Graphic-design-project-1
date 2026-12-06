@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Robot Simulation - WebGL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Robot Simulation (WebGL)</h2>
+
+<!-- مساحة الرسم -->
+<canvas id="canvas" width="600" height="600"></canvas>
+
+<!-- ================= أزرار التحكم (تحت شاشة العرض) ================= -->
+<div class="controls">
+
+    <div class="group">
+        <h3>Head</h3>
+        <button data-act="headLeft">&#9664; Left</button>
+        <button data-act="headRight">Right &#9654;</button>
+    </div>
+
+    <div class="group">
+        <h3>Right Arm</h3>
+        <button data-act="rArmUp">Up</button>
+        <button data-act="rArmDown">Down</button>
+        <button data-act="rElbowBend">Elbow +</button>
+        <button data-act="rElbowStraight">Elbow -</button>
+    </div>
+
+    <div class="group">
+        <h3>Left Arm</h3>
+        <button data-act="lArmUp">Up</button>
+        <button data-act="lArmDown">Down</button>
+        <button data-act="lElbowBend">Elbow +</button>
+        <button data-act="lElbowStraight">Elbow -</button>
+    </div>
+
+    <div class="group">
+        <h3>Legs</h3>
+        <button data-act="rLegFwd">R Leg +</button>
+        <button data-act="rLegBack">R Leg -</button>
+        <button data-act="lLegFwd">L Leg +</button>
+        <button data-act="lLegBack">L Leg -</button>
+    </div>
+
+    <div class="group">
+        <h3>Robot</h3>
+        <button data-act="moveLeft">&#9664; Move Left</button>
+        <button data-act="moveRight">Move Right &#9654;</button>
+    </div>
+
+    <div class="group">
+        <h3>Walk</h3>
+        <button id="walkBtn" class="walk">Walk</button>
+        <button id="resetBtn" class="reset">Reset</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
