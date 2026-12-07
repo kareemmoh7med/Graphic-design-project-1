@@ -1,65 +1,176 @@
-/* تنسيق الصفحة */
+/* ===== الألوان ===== */
+:root {
+    --bg:      #050a18;
+    --card:    #0b1224;
+    --line:    rgba(148, 163, 184, 0.16);
+    --text:    #e6ecf8;
+    --muted:   #8b97b3;
+    --orange:  #f97316;
+    --amber:   #fbbf24;
+    --teal:    #14b8a6;
+    --red:     #dc3838;
+    --navy:    #1c2745;
+}
+
+* { box-sizing: border-box; }
+
 body {
     margin: 0;
-    padding: 16px;
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: #0f172a;
-    color: #e2e8f0;
+    min-height: 100vh;
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    color: var(--text);
+    background: radial-gradient(1200px 500px at 50% -10%, #11224d 0%, var(--bg) 60%);
+}
+
+header { text-align: center; padding: 18px 12px 10px; }
+h1 { margin: 0; font-size: 26px; letter-spacing: 0.2px; }
+
+.app { max-width: 1000px; margin: 0 auto; padding: 0 14px 40px; }
+
+/* ===== شاشة العرض ===== */
+.stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    background: #050a18;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.stage canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    touch-action: none;
+}
+.stage canvas:active { cursor: grabbing; }
+
+.caption {
+    position: absolute;
+    top: 14px;
+    left: 0;
+    right: 0;
     text-align: center;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--amber);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+    pointer-events: none;
 }
 
-h2 {
-    margin: 0 0 12px;
-}
+.hint { text-align: center; color: var(--muted); font-size: 13px; margin: 12px 0 10px; }
 
-/* مساحة الرسم */
-canvas {
-    width: min(600px, 100%);
-    height: auto;
-    aspect-ratio: 1 / 1;
-    border: 2px solid #334155;
-    border-radius: 8px;
-    background: #0d1b4c;
-}
-
-/* منطقة الأزرار تحت الشاشة */
-.controls {
+/* ===== الأزرار ===== */
+.actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: center;
     gap: 10px;
-    max-width: 760px;
-    margin: 14px auto 0;
+    margin: 8px 0;
 }
 
-.group {
-    background: #1e293b;
-    border: 1px solid #334155;
-    border-radius: 8px;
-    padding: 8px 10px;
-}
-
-.group h3 {
-    margin: 0 0 6px;
-    font-size: 13px;
-    color: #38bdf8;
-}
-
-button {
-    background: #38bdf8;
-    color: #04283a;
+.pill {
     border: 0;
-    border-radius: 5px;
-    padding: 7px 12px;
-    margin: 2px;
-    font-weight: 600;
+    border-radius: 999px;
+    padding: 10px 22px;
+    color: #fff;
+    font: 700 14px/1 inherit;
+    cursor: pointer;
+    user-select: none;
+    transition: transform .08s, filter .15s, box-shadow .15s;
+}
+.pill:hover  { filter: brightness(1.12); }
+.pill:active { transform: translateY(1px) scale(0.98); }
+.pill.small  { padding: 7px 16px; font-size: 13px; }
+
+.pill.teal   { background: var(--teal); }
+.pill.orange { background: var(--orange); }
+.pill.red    { background: var(--red); }
+.pill.dark   { background: var(--navy); }
+
+/* الزرار المفعّل بيظهر بحلقة منوّرة */
+.pill.on { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85), 0 0 22px rgba(94, 234, 212, 0.55); }
+
+.views-label { color: var(--muted); font-size: 13px; margin-right: 4px; }
+
+/* ===== لوحة السلايدرات ===== */
+.panel {
+    margin-top: 14px;
+    padding: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+
+.group + .group { margin-top: 16px; }
+.group h3 { margin: 0 0 8px; font-size: 15px; color: #fb923c; }
+
+.rows {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 8px;
+}
+
+.ctl {
+    display: grid;
+    grid-template-columns: 108px 28px 1fr 28px 44px;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.ctl label  { font-size: 13px; color: #c3cde3; }
+.ctl output { font-size: 12px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+
+.step {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 16px;
+    line-height: 1;
     cursor: pointer;
     user-select: none;
 }
+.step:hover { background: #28365e; }
 
-button:hover  { filter: brightness(1.1); }
-button:active { transform: translateY(1px); }
+/* ===== السلايدر ===== */
+input[type=range] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 22px;
+    background: transparent;
+    cursor: pointer;
+}
+input[type=range]::-webkit-slider-runnable-track { height: 5px; border-radius: 4px; background: #3a4358; }
+input[type=range]::-moz-range-track             { height: 5px; border-radius: 4px; background: #3a4358; }
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px; height: 16px; margin-top: -5.5px;
+    border-radius: 50%; background: var(--orange); border: 0;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.25);
+}
+input[type=range]::-moz-range-thumb {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--orange); border: 0;
+}
 
-button.walk  { background: #4ade80; }
-button.walk.on { background: #f87171; }
-button.reset { background: #facc15; }
+/* ===== موبايل ===== */
+@media (max-width: 640px) {
+    h1 { font-size: 21px; }
+    .stage { aspect-ratio: 4 / 3.4; }
+    .ctl { grid-template-columns: 78px 28px 1fr 28px 40px; }
+    .pill { padding: 9px 16px; }
+}

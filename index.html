@@ -3,62 +3,49 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Robot Simulation - WebGL</title>
+    <title>3D Robot Simulation - WebGL</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h2>Robot Simulation (WebGL)</h2>
+<header>
+    <h1>3D Robot Simulation</h1>
+</header>
 
-<!-- مساحة الرسم -->
-<canvas id="canvas" width="600" height="600"></canvas>
+<main class="app">
 
-<!-- ================= أزرار التحكم (تحت شاشة العرض) ================= -->
-<div class="controls">
+    <!-- مساحة الرسم (WebGL) -->
+    <section class="stage">
+        <canvas id="canvas"></canvas>
+        <div id="caption" class="caption">3D Robot - WebGL</div>
+    </section>
 
-    <div class="group">
-        <h3>Head</h3>
-        <button data-act="headLeft">&#9664; Left</button>
-        <button data-act="headRight">Right &#9654;</button>
+    <p class="hint">Drag to rotate the camera &middot; scroll / pinch to zoom &middot; Arrow keys move the robot &middot; Space = Walk</p>
+
+    <!-- أزرار الحركات الجاهزة -->
+    <div class="actions">
+        <button id="btnWalk"   class="pill teal">Walk</button>
+        <button id="btnStop"   class="pill dark">Stop</button>
+        <button id="btnWave"   class="pill orange">Wave</button>
+        <button id="btnDance"  class="pill orange">Dance</button>
+        <button id="btnJump"   class="pill orange">Jump</button>
+        <button id="btnAuto"   class="pill dark">Auto-rotate</button>
+        <button id="btnReset"  class="pill red">Reset</button>
     </div>
 
-    <div class="group">
-        <h3>Right Arm</h3>
-        <button data-act="rArmUp">Up</button>
-        <button data-act="rArmDown">Down</button>
-        <button data-act="rElbowBend">Elbow +</button>
-        <button data-act="rElbowStraight">Elbow -</button>
+    <!-- زوايا الكاميرا -->
+    <div class="actions views">
+        <span class="views-label">Camera</span>
+        <button class="pill dark small" data-view="front">Front</button>
+        <button class="pill dark small" data-view="side">Side</button>
+        <button class="pill dark small" data-view="back">Back</button>
+        <button class="pill dark small" data-view="top">Top</button>
     </div>
 
-    <div class="group">
-        <h3>Left Arm</h3>
-        <button data-act="lArmUp">Up</button>
-        <button data-act="lArmDown">Down</button>
-        <button data-act="lElbowBend">Elbow +</button>
-        <button data-act="lElbowStraight">Elbow -</button>
-    </div>
+    <!-- السلايدرات بيتعملوا من script.js (Head / Arms / Legs / Position and size) -->
+    <section id="panel" class="panel"></section>
 
-    <div class="group">
-        <h3>Legs</h3>
-        <button data-act="rLegFwd">R Leg +</button>
-        <button data-act="rLegBack">R Leg -</button>
-        <button data-act="lLegFwd">L Leg +</button>
-        <button data-act="lLegBack">L Leg -</button>
-    </div>
-
-    <div class="group">
-        <h3>Robot</h3>
-        <button data-act="moveLeft">&#9664; Move Left</button>
-        <button data-act="moveRight">Move Right &#9654;</button>
-    </div>
-
-    <div class="group">
-        <h3>Walk</h3>
-        <button id="walkBtn" class="walk">Walk</button>
-        <button id="resetBtn" class="reset">Reset</button>
-    </div>
-
-</div>
+</main>
 
 <script src="script.js"></script>
 </body>
